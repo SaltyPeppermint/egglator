@@ -1,7 +1,7 @@
 [project]
 name = "egglator"
 version = "0.1.0"
-description = "Add your description here"
+description = "Generate Rust egg library code from JSON definitions"
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = []
