@@ -1,0 +1,26 @@
+{
+  "version": "1.0",
+  "language": {
+    "name": "SliceLang",
+    "operators": {
+      "&": { "name": "And", "arity": 2 },
+      "|": { "name": "Or", "arity": 2 },
+      "Num": { "type": "i32" }
+    },
+    "include_symbol": true
+  },
+  "rewrites": {
+    "commute-and": { "lhs": "(& ?a ?b)", "rhs": "(& ?b ?a)" },
+    "commute-or": { "lhs": "(| ?a ?b)", "rhs": "(| ?b ?a)" },
+    "destruct-and": { "lhs": "(& ?a ?a)", "rhs": "?a" },
+    "destruct-or": { "lhs": "(| ?a ?a)", "rhs": "?a" },
+    "distrib-or": { "lhs": "(| ?a (& ?b ?c))", "rhs": "(& (| ?a ?b) (| ?a ?c))" },
+    "simplify": { "lhs": "(| ?a (& ?a ?b))", "rhs": "?a" }
+  },
+  "start_term": "(| (& a b) (& a a))",
+  "goal_term": "a",
+  "options": {
+    "node_limit": 100000,
+    "generate_dot": true
+  }
+}
